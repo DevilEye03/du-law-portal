@@ -599,6 +599,7 @@ const vm = require('vm');
 const jsFilesToCheck = [
   'js/app.js',
   'js/data.js',
+  'js/data_core.js',
   'js/bare_acts.js',
   'js/bns_converter.js',
   'js/books_showcase.js',
@@ -618,6 +619,40 @@ jsFilesToCheck.forEach(file => {
     assert(false, `${file} syntax compilation failure: ${err.message}`);
   }
 });
+
+
+// 6. HOMEPAGE PERFORMANCE BUNDLE SPLIT PARITY
+try {
+  const coreRaw = fs.readFileSync('js/data_core.js', 'utf8');
+  const coreSandbox = { window: {} };
+  vm.runInNewContext(coreRaw, coreSandbox, { filename: 'js/data_core.js' });
+  const coreData = coreSandbox.window.DU_LAW_PORTAL_DATA;
+  const fullData = window.DU_LAW_PORTAL_DATA;
+
+  assert(!!coreData && typeof coreSandbox.window.ensureSubjectDataLoaded === 'function', 'data_core.js registers DU_LAW_PORTAL_DATA and ensureSubjectDataLoaded');
+  const fullIds = Object.keys(fullData.subjects);
+  const coreIds = Object.keys(coreData.subjects);
+  assert(coreIds.length === fullIds.length, `data_core.js matches all ${fullIds.length} subjects (Found: ${coreIds.length})`);
+
+  fullIds.forEach(sid => {
+    const chunkPath = path.join('js', 'data_chunks', `${sid}.json`);
+    assert(fs.existsSync(chunkPath), `Lazy chunk exists for subject "${sid}": ${chunkPath}`);
+    const chunk = JSON.parse(fs.readFileSync(chunkPath, 'utf8'));
+    const fullSub = fullData.subjects[sid];
+    assert(
+      chunk.cases.length === (fullSub.cases || []).length &&
+      chunk.pyqs.length === (fullSub.pyqs || []).length &&
+      chunk.revisions.length === (fullSub.revisions || fullSub.revision || []).length,
+      `Chunk "${sid}" matches full counts (${chunk.cases.length} cases, ${chunk.pyqs.length} pyqs, ${chunk.revisions.length} rev)`
+    );
+  });
+
+  const idxHtml = fs.readFileSync('index.html', 'utf8');
+  assert(idxHtml.includes('/js/data_core.js?v=97.0'), 'index.html loads lightweight /js/data_core.js?v=97.0');
+  assert(!idxHtml.includes('<script src="/js/data.js'), 'index.html does not eagerly load 25MB data.js');
+} catch (err) {
+  assert(false, `Performance chunk parity check failed: ${err.message}`);
+}
 
 console.log('\n----------------------------------------------------');
 if (failed) {

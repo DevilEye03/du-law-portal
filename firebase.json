@@ -13,6 +13,8 @@
       "**/*.apk",
       "**/*.aab",
       "**/*.jks",
+      "**/*.pptx",
+      "Make_Law_Easy_Video_Scripts_and_Visuals.*",
       "CNAME",
       "package.json",
       "package-lock.json"
@@ -93,7 +95,16 @@
         ]
       },
       {
-        "source": "/js/@(data|books_showcase|app|pro_desk).js",
+        "source": "/js/data_chunks/*.json",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=86400, stale-while-revalidate=604800"
+          }
+        ]
+      },
+      {
+        "source": "/js/@(data|data_core|books_showcase|app|pro_desk).js",
         "headers": [
           {
             "key": "Cache-Control",

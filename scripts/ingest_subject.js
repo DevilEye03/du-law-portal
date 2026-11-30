@@ -930,6 +930,13 @@ function ingestSubject(folderRelPath) {
   fs.writeFileSync(DATA_FILE, updatedContent, 'utf8');
   console.log(`✓ Successfully updated ${DATA_FILE}! New file size: ${(fs.statSync(DATA_FILE).size / 1024).toFixed(1)} KB`);
 
+  try {
+    const { buildDataChunks } = require('./build_data_chunks');
+    buildDataChunks();
+  } catch (chunkErr) {
+    console.warn('Warning: could not rebuild data_core/chunks automatically:', chunkErr.message);
+  }
+
   console.log(`\n🎉 Ingestion completed with 0 errors!`);
 }
 

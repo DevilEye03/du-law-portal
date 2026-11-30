@@ -1,39 +1,22 @@
 // DU Law Notes Portal — Progressive Web App Service Worker
-const CACHE_NAME = "du-law-portal-v96";
+const CACHE_NAME = "du-law-portal-v97";
 const ASSETS_TO_CACHE = [
   "/",
   "/index.html",
   "/terms",
   "/privacy",
   "/about",
-  "/pro",
-  "/feedback.html",
-  "/tools/bare-acts.html",
-  "/tools/bns-converter.html",
-  "/tools/limitation-calculator.html",
-  "/tools/flashcards.html",
-  "/css/styles.css?v=96.0",
-  "/css/notes-responsive.css?v=96.0",
-  "/lib/three.min.js",
-  "/lib/gsap.min.js",
+  "/css/styles.css?v=97.0",
+  "/css/notes-responsive.css?v=97.0",
   "/lib/fontawesome/css/all.min.css",
-  "/js/wave_grid_background.js?v=96.0",
-  "/js/interactive_particles.js?v=96.0",
-  "/particles.png",
-  "/js/books_showcase.js?v=96.0",
-  "/js/data.js?v=96.0",
-  "/js/bare_acts.js?v=96.0",
-  "/js/bns_converter.js?v=96.0",
-  "/js/limitation_calculator.js?v=96.0",
-  "/js/law_crux_data.js?v=96.0",
-  "/js/pro_desk.js?v=96.0",
-  "/js/app.js?v=96.0",
+  "/js/data_core.js?v=97.0",
+  "/js/app.js?v=97.0",
   "/favicon.svg",
   "/manifest.json"
 ];
 
 
-// Install Event — Precaching Core Shell (excluding heavy dynamic data)
+// Install Event — Precaching Lean Core Shell Only (heavy feature modules & subject chunks cache on demand)
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {

@@ -398,13 +398,13 @@
     }
   }
 
-  // Expose globally and auto-initialize on DOM ready
+  // Expose globally and auto-initialize (supports both eager and lazy dynamic loading)
   window.WaveGridBackground = WaveGridBackground;
 
-  window.addEventListener('DOMContentLoaded', () => {
+  function bootWaveGrid() {
     const hero = document.getElementById('heroCinematicContainer');
     const canvas = document.getElementById('waveGridCanvas');
-    if (hero && canvas) {
+    if (hero && canvas && !window.waveGridInstance) {
       // On mobile phones & tablets (<= 1024px or touch devices), disable heavy background 3D WebGL
       // calculations to guarantee silky 60fps scrolling, instant touch responsiveness & zero battery drain
       const isTouchOrMobile = window.innerWidth <= 1024 || ('ontouchstart' in window && window.innerWidth <= 1180);
@@ -420,5 +420,11 @@
         colorHigh: '#0055ff'
       });
     }
-  });
+  }
+
+  if (document.readyState === 'loading') {
+    window.addEventListener('DOMContentLoaded', bootWaveGrid);
+  } else {
+    bootWaveGrid();
+  }
 })();

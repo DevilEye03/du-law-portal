@@ -1,13 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-NNW78WFV');</script>
-  <!-- End Google Tag Manager -->
+  <script>window.dataLayer = window.dataLayer || [];</script>
 
   <meta charset="UTF-8">
   <base href="/">
@@ -39,18 +33,17 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-  <!-- Google Fonts: Playfair Display + EB Garamond + Inter -->
+  <!-- Primary Application Stylesheet (Prioritized Above-the-Fold) -->
+  <link rel="stylesheet" href="/css/styles.css?v=97.0" fetchpriority="high">
+
+  <!-- Google Fonts & FontAwesome (Non-Render-Blocking Async) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700;800;900&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700;800;900&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'" fetchpriority="low">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700;800;900&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"></noscript>
 
-  <!-- FontAwesome 6 Icons (Local First + CDN Fallback) -->
-  <link rel="stylesheet" href="/lib/fontawesome/css/all.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="/lib/fontawesome/css/all.min.css" media="print" onload="this.media='all'" fetchpriority="low">
   <noscript><link rel="stylesheet" href="/lib/fontawesome/css/all.min.css"></noscript>
-
-  <!-- Application Stylesheet -->
-  <link rel="stylesheet" href="/css/styles.css?v=96.0">
   <style>
     /* CRITICAL FULL-SCREEN TOPIC READER (100% VIEWPORT COVERAGE, ZERO SCROLL OFFSET DRIFT) */
     html.reader-open, body.reader-open {
@@ -3262,27 +3255,26 @@
     </div>
   </footer>
 
-  <!-- Scripts -->
-  <script src="/lib/three.min.js" defer></script>
-  <script src="/lib/gsap.min.js" defer></script>
-  <!-- Firebase Authentication SDKs (Google Sign-In) -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script>
-  <script src="/js/wave_grid_background.js?v=96.0" defer></script>
-  <script src="/js/interactive_particles.js?v=96.0" defer></script>
-  <script src="/js/books_showcase.js?v=96.0" defer></script>
-  <script src="/js/data.js?v=96.0" defer></script>
-  <script src="/js/bare_acts.js?v=96.0" defer></script>
-  <script src="/js/bns_converter.js?v=96.0" defer></script>
-  <script src="/js/limitation_calculator.js?v=96.0" defer></script>
-  <script src="/js/law_crux_data.js?v=96.0" defer></script>
-  <script src="/js/pro_desk.js?v=96.0" defer></script>
-  <script src="/js/app.js?v=96.0" defer></script>
-
+  <!-- Lightweight Boot Scripts (Heavy Feature Modules Lazy-Loaded on Demand by /js/app.js) -->
+  <script src="/js/data_core.js?v=97.0" defer></script>
+  <script src="/js/app.js?v=97.0" defer></script>
 
   <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
+    window.addEventListener("load", () => {
+      // Load Google Tag Manager right after initial load so analytics never delays FCP/LCP
+      setTimeout(() => {
+        if (!window.__gtmLoaded) {
+          window.__gtmLoaded = true;
+          (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+          new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+          j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+          'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+          })(window,document,'script','dataLayer','GTM-NNW78WFV');
+        }
+      }, 150);
+
+      if ("serviceWorker" in navigator) {
+        const hadController = !!navigator.serviceWorker.controller;
         navigator.serviceWorker.register("/sw.js")
           .then(reg => {
             console.log("[PWA] Service Worker registered:", reg.scope);
@@ -3292,13 +3284,13 @@
 
         let refreshing = false;
         navigator.serviceWorker.addEventListener("controllerchange", () => {
-          if (!refreshing) {
+          if (hadController && !refreshing) {
             refreshing = true;
             window.location.reload();
           }
         });
-      });
-    }
+      }
+    });
   </script>
 
 </body>

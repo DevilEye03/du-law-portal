@@ -6,6 +6,105 @@
 (function () {
   'use strict';
 
+  // =========================================================================
+  // DYNAMIC LAZY-LOADING HELPERS (Zero-Bloat Homepage Boot)
+  // =========================================================================
+  const PORTAL_ASSET_VER = '97.0';
+  const _loadedScripts = new Map();
+  let _threePromise = null;
+  let _proDeskPromise = null;
+  let _hero3dBooted = false;
+  let _booksShowcaseInitialized = false;
+
+  function loadScriptOnce(url) {
+    if (_loadedScripts.has(url)) return _loadedScripts.get(url);
+    const p = new Promise((resolve, reject) => {
+      const existing = Array.from(document.scripts).find(s => {
+        const srcAttr = s.getAttribute('src');
+        return srcAttr === url || s.src === url;
+      });
+      if (existing && existing.dataset.loaded === '1') {
+        resolve();
+        return;
+      }
+      const s = document.createElement('script');
+      s.src = url;
+      s.async = true;
+      s.onload = () => {
+        s.dataset.loaded = '1';
+        resolve();
+      };
+      s.onerror = (err) => {
+        _loadedScripts.delete(url);
+        reject(err);
+      };
+      document.head.appendChild(s);
+    });
+    _loadedScripts.set(url, p);
+    return p;
+  }
+
+  function ensureThreeLoaded() {
+    if (typeof THREE !== 'undefined') return Promise.resolve();
+    if (!_threePromise) {
+      _threePromise = loadScriptOnce('/lib/three.min.js').catch(err => {
+        _threePromise = null;
+        throw err;
+      });
+    }
+    return _threePromise;
+  }
+
+  function ensureProDeskLoaded() {
+    if (typeof window.initProDesk === 'function') return Promise.resolve();
+    if (!_proDeskPromise) {
+      const loadAuth = (typeof firebase !== 'undefined' && typeof firebase.auth === 'function')
+        ? Promise.resolve()
+        : loadScriptOnce('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js')
+            .then(() => loadScriptOnce('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js'))
+            .catch(() => {}); // Pro templates/updates still work even if offline / Firebase CDN unreachable
+
+      _proDeskPromise = Promise.all([
+        loadAuth,
+        loadScriptOnce(`/js/pro_desk.js?v=${PORTAL_ASSET_VER}`)
+      ]).catch(err => {
+        _proDeskPromise = null;
+        throw err;
+      });
+    }
+    return _proDeskPromise;
+  }
+
+  function scheduleDesktopHero3D() {
+    if (_hero3dBooted) return;
+    const isTouchOrMobile = window.innerWidth <= 1024 || ('ontouchstart' in window && window.innerWidth <= 1180);
+    if (isTouchOrMobile) return;
+    _hero3dBooted = true;
+
+    const boot = () => {
+      ensureThreeLoaded()
+        .then(() => loadScriptOnce(`/js/wave_grid_background.js?v=${PORTAL_ASSET_VER}`))
+        .then(() => {
+          const bootParticles = () => loadScriptOnce('/lib/gsap.min.js')
+            .catch(() => {})
+            .then(() => loadScriptOnce(`/js/interactive_particles.js?v=${PORTAL_ASSET_VER}`));
+          if ('requestIdleCallback' in window) {
+            requestIdleCallback(bootParticles, { timeout: 250 });
+          } else {
+            setTimeout(bootParticles, 50);
+          }
+        })
+        .catch(() => { _hero3dBooted = false; });
+    };
+
+    // Defer 3D WebGL scene compilation past first paint & DOMContentLoaded
+    if ('requestAnimationFrame' in window) {
+      requestAnimationFrame(() => setTimeout(boot, 0));
+    } else {
+      setTimeout(boot, 50);
+    }
+  }
+
   // Application State
   const state = {
     currentSemester: null,
@@ -663,6 +762,7 @@
       }
       renderHeaderSemDropdown();
       renderSemesterSelection();
+      scheduleDesktopHero3D();
       window.scrollTo({ top: 0, behavior: 'smooth' });
       window.dispatchEvent(new Event('resize'));
       if (pushHistory) {
@@ -719,6 +819,20 @@
       }
       if (typeof window.initProDesk === 'function') {
         window.initProDesk();
+      } else {
+        const proStream = document.getElementById('proTemplatesStream');
+        if (proStream) {
+          proStream.innerHTML = '<div style="padding:32px;text-align:center;color:var(--text-muted);"><i class="fa-solid fa-spinner fa-spin" style="font-size:1.4rem;margin-bottom:8px;"></i><div>Loading Pro Chamber &amp; 111+ Templates...</div></div>';
+        }
+        ensureProDeskLoaded()
+          .then(() => {
+            if (typeof window.initProDesk === 'function') {
+              window.initProDesk();
+            }
+          })
+          .catch(() => {
+            showToast('Unable to load Pro Practice Desk. Please check your connection.', 'fa-triangle-exclamation');
+          });
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
       window.dispatchEvent(new Event('resize'));
@@ -1015,9 +1129,11 @@
     // Apply active view mode (3D Books or Standard Grid)
     applySubjectsViewMode(state.subjectsViewMode || 'books');
 
-    // Load current semester into 3D Books Showcase
-    if (window.DUBooksShowcase) {
+    // Lazily load 3D Books Showcase + Three.js only when user enters Semester Subjects view
+    if (window.DUBooksShowcase && _booksShowcaseInitialized) {
       window.DUBooksShowcase.loadSemester(state.currentSemester);
+    } else {
+      initBooksShowcaseIfNeeded(state.currentSemester);
     }
 
     const subjectIds = currentSemObj.subjectIds;
@@ -1032,6 +1148,8 @@
     elements.subjectsGrid.innerHTML = subjectsList.map(sub => {
       const theme = sub.theme;
       const totalUnits = sub.units ? sub.units.length : 0;
+      const casesCount = (sub.cases && sub.cases.length) || (sub._counts ? sub._counts.cases : 0);
+      const pyqsCount = (sub.pyqs && sub.pyqs.length) || (sub._counts ? sub._counts.pyqs : 0);
       const { completed, percent } = getSubjectProgress(sub.id, totalUnits);
 
       return `
@@ -1055,11 +1173,11 @@
                 <div class="stat-label">Units</div>
               </div>
               <div class="stat-item">
-                <div class="stat-value">${sub.cases ? sub.cases.length : 0}</div>
+                <div class="stat-value">${casesCount}</div>
                 <div class="stat-label">Cases</div>
               </div>
               <div class="stat-item">
-                <div class="stat-value">${sub.pyqs ? sub.pyqs.length : 0}</div>
+                <div class="stat-value">${pyqsCount}</div>
                 <div class="stat-label">PYQs</div>
               </div>
               <div class="stat-item">
@@ -1082,11 +1200,68 @@
     }).join('');
 
     elements.subjectsGrid.querySelectorAll('.subject-card').forEach(card => {
+      const subId = card.dataset.subId;
+      card.addEventListener('mouseenter', () => {
+        if (window.prefetchSubjectData) window.prefetchSubjectData(subId);
+      }, { passive: true, once: true });
       card.addEventListener('click', () => {
-        const subId = card.dataset.subId;
         openSubjectHub(subId);
       });
     });
+  }
+
+  let _booksShowcasePromise = null;
+  function initBooksShowcaseIfNeeded(semToLoad) {
+    if (_booksShowcaseInitialized && window.DUBooksShowcase) {
+      window.DUBooksShowcase.loadSemester(semToLoad || state.currentSemester || 1);
+      return Promise.resolve();
+    }
+    if (_booksShowcasePromise) {
+      return _booksShowcasePromise.then(() => {
+        if (window.DUBooksShowcase && state.currentSemester) {
+          window.DUBooksShowcase.loadSemester(state.currentSemester);
+        }
+      });
+    }
+    _booksShowcasePromise = ensureThreeLoaded()
+      .then(() => loadScriptOnce(`/js/books_showcase.js?v=${PORTAL_ASSET_VER}`))
+      .then(() => {
+        if (window.DUBooksShowcase && elements.booksShowcaseContainer && elements.booksCanvas && !_booksShowcaseInitialized) {
+          _booksShowcaseInitialized = true;
+          window.DUBooksShowcase.init({
+            container: elements.booksShowcaseContainer,
+            canvas: elements.booksCanvas,
+            prevBtn: elements.bsPrev,
+            nextBtn: elements.bsNext,
+            closeBtn: elements.bsCloseBtn,
+            openSlip: elements.bsOpenSlip,
+            detailPanel: elements.bsDetailPanel,
+            codeBadge: elements.bsCodeBadge,
+            semBadge: elements.bsSemBadge,
+            detailTitle: elements.bsDetailTitle,
+            detailDesc: elements.bsDetailDesc,
+            unitsCount: elements.bsUnitsCount,
+            yearBadge: elements.bsYear,
+            actionBtn: elements.bsActionExplore,
+            onCarouselChange: (idx, book) => {
+              updateActiveSubjectPill(idx, book);
+            },
+            onExploreSubject: (book) => {
+              if (book && book.id) {
+                openSubjectHub(book.id);
+              }
+            }
+          });
+        }
+        if (window.DUBooksShowcase && state.currentSemester) {
+          window.DUBooksShowcase.loadSemester(state.currentSemester);
+        }
+      })
+      .catch(err => {
+        _booksShowcasePromise = null;
+        console.warn('[BooksShowcase] Lazy init error:', err);
+      });
+    return _booksShowcasePromise;
   }
 
   function updateActiveSubjectPill(idx, book) {
@@ -1097,6 +1272,18 @@
   // =========================================================================
   // 3. SUBJECT HUB VIEW & SPECIALIZED TABS
   // =========================================================================
+  function updateSubjectHubCounts(sub) {
+    if (!sub) return;
+    const casesCnt = (sub.cases && sub.cases.length) || (sub._counts ? sub._counts.cases : 0);
+    const pyqsCnt = (sub.pyqs && sub.pyqs.length) || (sub._counts ? sub._counts.pyqs : 0);
+    const revArr = sub.revisions || sub.revision || [];
+    const revCnt = revArr.length || (sub._counts ? sub._counts.revisions : 0);
+    if (elements.hubUnitsPill) elements.hubUnitsPill.innerHTML = `📚 <b>${(sub.units || []).length}</b> Units / Topics`;
+    if (elements.hubCasesPill) elements.hubCasesPill.innerHTML = `⚖️ <b>${casesCnt}</b> Landmark Cases`;
+    if (elements.hubPyqsPill) elements.hubPyqsPill.innerHTML = `📝 <b>${pyqsCnt}</b> DU PYQs with Answers`;
+    if (elements.hubRevPill) elements.hubRevPill.innerHTML = `⚡ <b>${revCnt}</b> Topic Revision Capsules`;
+  }
+
   function openSubjectHub(subId, pushHistory = true) {
     const data = window.DU_LAW_PORTAL_DATA;
     const sub = data.subjects[subId];
@@ -1129,11 +1316,8 @@
     elements.hubTitle.textContent = sub.name;
     elements.hubTagline.textContent = sub.theme.tagline;
 
-    // Update Metric Counter Pills
-    elements.hubUnitsPill.innerHTML = `📚 <b>${(sub.units || []).length}</b> Units / Topics`;
-    elements.hubCasesPill.innerHTML = `⚖️ <b>${(sub.cases || []).length}</b> Landmark Cases`;
-    elements.hubPyqsPill.innerHTML = `📝 <b>${(sub.pyqs || []).length}</b> DU PYQs with Answers`;
-    elements.hubRevPill.innerHTML = `⚡ <b>${(sub.revisions || sub.revision || []).length}</b> Topic Revision Capsules`;
+    // Update Metric Counter Pills (uses _counts before lazy chunk finishes loading)
+    updateSubjectHubCounts(sub);
 
     // Update Progress
     updateProgressUI();
@@ -1146,8 +1330,19 @@
     elements.hubSearchInput.value = '';
     if (elements.searchClearBtn) elements.searchClearBtn.style.display = 'none';
 
-    // Switch to Hub View
+    // Switch to Hub View immediately (Topics tab uses units already in data_core.js -> 0ms render)
     showView('hub', false);
+
+    // Hydrate full subject cases/pyqs/revisions JSON chunk in background
+    if (!sub._chunkLoaded && typeof window.ensureSubjectDataLoaded === 'function') {
+      window.ensureSubjectDataLoaded(subId).then((loadedSub) => {
+        if (!loadedSub) return;
+        updateSubjectHubCounts(loadedSub);
+        if (state.currentSubject && state.currentSubject.id === subId && ['cases', 'pyqs', 'revision'].includes(state.currentTab)) {
+          renderActiveTabContent();
+        }
+      }).catch(() => {});
+    }
 
     if (pushHistory) {
       const semId = state.currentSemester || 1;
@@ -1290,6 +1485,36 @@
     const sub = state.currentSubject;
     if (!sub) return;
 
+    const needsSubjectChunk = !sub._chunkLoaded && typeof window.ensureSubjectDataLoaded === 'function';
+    if (needsSubjectChunk && (state.currentTab === 'cases' || state.currentTab === 'pyqs' || state.currentTab === 'revision')) {
+      const containerMap = {
+        cases: elements.casesContainer,
+        pyqs: elements.pyqsContainer,
+        revision: elements.revisionContainer
+      };
+      const labelMap = {
+        cases: 'landmark cases',
+        pyqs: 'PYQs & model answers',
+        revision: 'revision capsules'
+      };
+      const targetEl = containerMap[state.currentTab];
+      if (targetEl) {
+        targetEl.innerHTML = `<div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i><h4>Loading ${labelMap[state.currentTab]}...</h4><p>Fetching structured exam materials for ${sub.name}.</p></div>`;
+      }
+      window.ensureSubjectDataLoaded(sub.id).then((loadedSub) => {
+        if (!loadedSub) return;
+        updateSubjectHubCounts(loadedSub);
+        if (state.currentSubject && state.currentSubject.id === sub.id) {
+          renderActiveTabContent();
+        }
+      }).catch(() => {
+        if (targetEl) {
+          targetEl.innerHTML = '<div class="empty-state"><i class="fa-solid fa-triangle-exclamation"></i><h4>Failed to load study data</h4><p>Please check your network connection and retry.</p></div>';
+        }
+      });
+      return;
+    }
+
     if (state.currentTab === 'topics') {
       renderTopicsTab(sub);
     } else if (state.currentTab === 'cases') {
@@ -1299,6 +1524,17 @@
     } else if (state.currentTab === 'revision') {
       renderRevisionTab(sub);
     } else if (state.currentTab === 'crux') {
+      if (!window.LAW_CRUX_DATA) {
+        if (elements.cruxContainer) {
+          elements.cruxContainer.innerHTML = '<div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i><h4>Loading LAW CRUX PDF Repository...</h4></div>';
+        }
+        loadScriptOnce(`/js/law_crux_data.js?v=${PORTAL_ASSET_VER}`).then(() => {
+          if (state.currentSubject && state.currentSubject.id === sub.id && state.currentTab === 'crux') {
+            renderSubjectCruxTab(sub);
+          }
+        }).catch(() => {});
+        return;
+      }
       renderSubjectCruxTab(sub);
     }
   }
@@ -2339,9 +2575,22 @@
     const data = window.DU_LAW_PORTAL_DATA;
     if (!data) return;
 
-    const subId = subjectId || state.currentSubject || 'contract';
+    const subId = subjectId || (state.currentSubject && (state.currentSubject.id || state.currentSubject)) || 'contract';
     const sub = data.subjects[subId];
-    if (!sub || !sub.cases || sub.cases.length === 0) {
+    if (!sub) {
+      showToast('No landmark cases available for flashcards in this subject.');
+      return;
+    }
+
+    if (!sub._chunkLoaded && typeof window.ensureSubjectDataLoaded === 'function') {
+      showToast(`Loading ${sub.name} flashcards...`, 'fa-spinner fa-spin');
+      window.ensureSubjectDataLoaded(subId)
+        .then(() => openFlashcardsModal(subId, filterUnit))
+        .catch(() => showToast('Unable to load flashcards deck. Please try again.', 'fa-triangle-exclamation'));
+      return;
+    }
+
+    if (!sub.cases || sub.cases.length === 0) {
       showToast('No landmark cases available for flashcards in this subject.');
       return;
     }
@@ -2557,6 +2806,32 @@
     elements.bareActDrawer.classList.add('open');
     if (elements.bareActOverlay) elements.bareActOverlay.classList.add('open');
     document.body.classList.add('drawer-open');
+
+    if (!window.BARE_ACTS_DB || !window.BARE_ACTS_DB.search) {
+      if (elements.bareActList) {
+        elements.bareActList.innerHTML = '<div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i><h4>Loading Statutory Bare Acts...</h4><p>Fetching 16 Central Acts &amp; 169 sections.</p></div>';
+      }
+      loadScriptOnce(`/js/bare_acts.js?v=${PORTAL_ASSET_VER}`)
+        .then(() => {
+          renderQuickSecRibbon();
+          renderBareActList();
+          if (searchSec) {
+            setTimeout(() => {
+              const targetCard = elements.bareActList ? elements.bareActList.querySelector('.bad-section-card') : null;
+              if (targetCard) {
+                targetCard.classList.add('open', 'highlighted');
+                targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              }
+            }, 150);
+          }
+        })
+        .catch(() => {
+          if (elements.bareActList) {
+            elements.bareActList.innerHTML = '<div class="empty-state"><i class="fa-solid fa-triangle-exclamation"></i><h4>Failed to load Bare Acts DB</h4></div>';
+          }
+        });
+      return;
+    }
 
     renderQuickSecRibbon();
     renderBareActList();
@@ -3056,9 +3331,26 @@
       if (initialQuery && elements.bnsSearchInput) {
         elements.bnsSearchInput.value = initialQuery;
       }
-      const q = elements.bnsSearchInput ? elements.bnsSearchInput.value : '';
       renderBnsCategoryPillsInModal();
-      renderBnsConverterCards(bnsActiveCategory, q);
+      if (!window.BNS_CONVERTER_DB || !window.BNS_CONVERTER_DB.sections) {
+        if (elements.bnsCardsContainer) {
+          elements.bnsCardsContainer.innerHTML = '<div style="padding:36px;text-align:center;color:var(--text-muted);"><i class="fa-solid fa-spinner fa-spin" style="font-size:1.4rem;margin-bottom:8px;"></i><div>Loading 1,347 Criminal Triad Mappings (IPC ↔ BNS, CrPC ↔ BNSS, IEA ↔ BSA)...</div></div>';
+        }
+        loadScriptOnce(`/js/bns_converter.js?v=${PORTAL_ASSET_VER}`)
+          .then(() => {
+            renderBnsCategoryPillsInModal();
+            const liveQ = elements.bnsSearchInput ? elements.bnsSearchInput.value : '';
+            renderBnsConverterCards(bnsActiveCategory, liveQ);
+          })
+          .catch(() => {
+            if (elements.bnsCardsContainer) {
+              elements.bnsCardsContainer.innerHTML = '<p style="padding:20px;">Unable to load Converter database. Please check your connection.</p>';
+            }
+          });
+      } else {
+        const q = elements.bnsSearchInput ? elements.bnsSearchInput.value : '';
+        renderBnsConverterCards(bnsActiveCategory, q);
+      }
       if (elements.bnsSearchInput) elements.bnsSearchInput.focus();
     }
   }
@@ -3286,7 +3578,13 @@
   }
 
   function initLimitationModalContent() {
-    if (!elements.modalArticleSelect || !window.LimitationCalculator) return;
+    if (!elements.modalArticleSelect) return;
+    if (!window.LimitationCalculator) {
+      loadScriptOnce(`/js/limitation_calculator.js?v=${PORTAL_ASSET_VER}`)
+        .then(() => initLimitationModalContent())
+        .catch(() => {});
+      return;
+    }
     
     // Set default dates if empty
     const today = new Date().toISOString().split('T')[0];
@@ -3481,13 +3779,34 @@
     const subjects = window.DU_LAW_PORTAL_DATA.subjects;
 
     if (subjId === 'all') {
+      const unloaded = Object.keys(subjects).some(sid => subjects[sid] && !subjects[sid]._chunkLoaded);
+      if (unloaded && typeof window.ensureAllSubjectsDataLoaded === 'function') {
+        elements.mockQuestionsList.innerHTML = '<div style="padding:36px;text-align:center;color:var(--text-muted);"><i class="fa-solid fa-spinner fa-spin" style="font-size:1.4rem;margin-bottom:8px;"></i><div>Loading 1,161 DU LL.B. PYQs across all subjects...</div></div>';
+        window.ensureAllSubjectsDataLoaded().then(() => {
+          if (elements.mockModal && elements.mockModal.classList.contains('active')) generateMockPaper();
+        }).catch(() => {
+          elements.mockQuestionsList.innerHTML = '<p style="padding:20px;">Unable to load question bank. Please check your connection.</p>';
+        });
+        return;
+      }
       Object.keys(subjects).forEach(sid => {
         if (subjects[sid] && subjects[sid].pyqs) {
           pool.push(...subjects[sid].pyqs.map(q => ({ ...q, subjectName: subjects[sid].name })));
         }
       });
-    } else if (subjects[subjId] && subjects[subjId].pyqs) {
-      pool = subjects[subjId].pyqs.map(q => ({ ...q, subjectName: subjects[subjId].name }));
+    } else if (subjects[subjId]) {
+      if (!subjects[subjId]._chunkLoaded && typeof window.ensureSubjectDataLoaded === 'function') {
+        elements.mockQuestionsList.innerHTML = `<div style="padding:36px;text-align:center;color:var(--text-muted);"><i class="fa-solid fa-spinner fa-spin" style="font-size:1.4rem;margin-bottom:8px;"></i><div>Loading ${subjects[subjId].name} PYQ bank...</div></div>`;
+        window.ensureSubjectDataLoaded(subjId).then(() => {
+          if (elements.mockModal && elements.mockModal.classList.contains('active')) generateMockPaper();
+        }).catch(() => {
+          elements.mockQuestionsList.innerHTML = '<p style="padding:20px;">Unable to load subject PYQs. Please try again.</p>';
+        });
+        return;
+      }
+      if (subjects[subjId].pyqs) {
+        pool = subjects[subjId].pyqs.map(q => ({ ...q, subjectName: subjects[subjId].name }));
+      }
     }
 
     if (pool.length === 0) {
@@ -4587,9 +4906,22 @@ Submission Time: ${new Date().toLocaleString()}
 
   function renderLawCruxCards(filterSem = activeCruxSemester, searchQuery = activeCruxSearch) {
     if (!elements.cruxCardsGrid) return;
-    const data = window.LAW_CRUX_DATA || [];
     activeCruxSemester = filterSem;
     activeCruxSearch = (searchQuery || '').trim().toLowerCase();
+
+    if (!window.LAW_CRUX_DATA) {
+      elements.cruxCardsGrid.innerHTML = '<div class="crux-empty-state"><div class="crux-empty-icon"><i class="fa-solid fa-spinner fa-spin"></i></div><h3>Loading LAW CRUX PDF Series...</h3><p>Fetching curriculum-sequenced study booklets.</p></div>';
+      loadScriptOnce(`/js/law_crux_data.js?v=${PORTAL_ASSET_VER}`)
+        .then(() => renderLawCruxCards(activeCruxSemester, activeCruxSearch))
+        .catch(() => {
+          if (elements.cruxCardsGrid) {
+            elements.cruxCardsGrid.innerHTML = '<div class="crux-empty-state"><h3>Unable to load LAW CRUX catalog</h3><p>Please check your connection and try again.</p></div>';
+          }
+        });
+      return;
+    }
+
+    const data = window.LAW_CRUX_DATA || [];
 
     // Check if this semester has 0 PDFs available yet (Semesters 2, 4, 6)
     if (['2', '4', '6'].includes(String(filterSem))) {
@@ -4693,7 +5025,7 @@ Submission Time: ${new Date().toLocaleString()}
   }
 
   function initCommentsModule() {
-    renderCommentsStream();
+    // Comments stream is rendered on-demand when Discussions view is opened (saves initial homepage DOM work)
 
     // Toggle Compose Card Helper
     const toggleComposeForm = (forceOpen = null) => {
@@ -5729,35 +6061,7 @@ Submission Time: ${new Date().toLocaleString()}
       }
     }, { passive: true });
 
-    // Initialize 3D Books Showcase Engine
-    if (window.DUBooksShowcase && elements.booksShowcaseContainer && elements.booksCanvas) {
-      window.DUBooksShowcase.init({
-        container: elements.booksShowcaseContainer,
-        canvas: elements.booksCanvas,
-        prevBtn: elements.bsPrev,
-        nextBtn: elements.bsNext,
-        closeBtn: elements.bsCloseBtn,
-        openSlip: elements.bsOpenSlip,
-        detailPanel: elements.bsDetailPanel,
-        codeBadge: elements.bsCodeBadge,
-        semBadge: elements.bsSemBadge,
-        detailTitle: elements.bsDetailTitle,
-        detailDesc: elements.bsDetailDesc,
-        unitsCount: elements.bsUnitsCount,
-        yearBadge: elements.bsYear,
-        actionBtn: elements.bsActionExplore,
-        onCarouselChange: (idx, book) => {
-          updateActiveSubjectPill(idx, book);
-        },
-        onExploreSubject: (book) => {
-          if (book && book.id) {
-            openSubjectHub(book.id);
-          }
-        }
-      });
-    }
-
-    // View Mode Toggle Listeners (3D Books vs Grid)
+    // View Mode Toggle Listeners (3D Books vs Grid; 3D Books engine loads lazily when entering a semester)
     if (elements.viewModeBooksBtn) {
       elements.viewModeBooksBtn.addEventListener('click', () => {
         applySubjectsViewMode('books');
