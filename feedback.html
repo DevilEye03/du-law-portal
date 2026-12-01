@@ -14,12 +14,14 @@
   <title>Student Academic Survey & Feedback — Make Law Easy</title>
   <meta name="description" content="Share your feedback, request new subjects, and help elevate the DU LL.B. study portal. Formatted in Google Forms style with DPDP Act 2023 compliance.">
   <link rel="canonical" href="https://makelaweasy.in/feedback">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-  <link rel="stylesheet" href="css/styles.css?v=67.0">
+  <link rel="stylesheet" href="css/styles.css?v=98.0">
 
   <style>
     .standalone-page-body {
@@ -55,16 +57,26 @@
       color: var(--text-primary, #fff);
     }
     .tool-brand-logo {
-      width: 38px;
+      width: 52px;
       height: 38px;
       border-radius: 10px;
-      background: linear-gradient(135deg, #7c3aed, #c9a84c);
+      background: #ffffff;
+      border: 1.5px solid rgba(201, 168, 76, 0.55);
+      padding: 3px 5px;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #fff;
+      overflow: hidden;
+      color: #4a154b;
       font-size: 1.15rem;
-      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.35);
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25);
+      flex-shrink: 0;
+    }
+    .tool-brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
     .tool-brand-text h1 {
       font-family: var(--font-display, 'Cinzel', serif);
@@ -153,7 +165,7 @@
   <header class="tool-header-nav">
     <div class="tool-header-inner">
       <a href="/" class="tool-brand" title="Make Law Easy Homepage">
-        <div class="tool-brand-logo"><i class="fa-solid fa-graduation-cap"></i></div>
+        <div class="tool-brand-logo"><img src="/images/logo.png" alt="Make Law Easy Logo"></div>
         <div class="tool-brand-text">
           <h1>Make Law Easy</h1>
           <span>DU Law Portal</span>

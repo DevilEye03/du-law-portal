@@ -15,7 +15,9 @@
   <title>Privacy Policy &amp; Data Protection Disclosure — Make Law Easy</title>
   <meta name="description" content="Privacy Policy for Make Law Easy (makelaweasy.in). Data minimization architecture, Google Analytics (GA4: G-8ZG7VS1G45), Google AdSense compliance, and Digital Personal Data Protection Act (DPDP Act 2023).">
   <link rel="canonical" href="https://makelaweasy.in/privacy">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -129,17 +131,25 @@
     }
 
     .brand-crest-box {
-      width: 38px;
+      width: 50px;
       height: 38px;
       border-radius: var(--radius-sm);
-      background: linear-gradient(135deg, #1e293b, #0f172a);
-      border: 1px solid var(--border-accent);
+      background: #ffffff;
+      border: 1.5px solid var(--border-accent);
+      padding: 2px 4px;
       display: flex;
       align-items: center;
       justify-content: center;
       color: var(--gold-light);
       font-size: 1.1rem;
+      overflow: hidden;
       box-shadow: 0 0 16px var(--gold-glow);
+    }
+    .brand-crest-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
 
     .brand-title {
@@ -1252,7 +1262,7 @@
     <div class="top-header-inner">
       <a href="/" class="header-brand" title="Make Law Easy — Home">
         <div class="brand-crest-box">
-          <i class="fa-solid fa-scale-balanced"></i>
+          <img src="/images/logo.png" alt="Make Law Easy Logo">
         </div>
         <div class="brand-title">
           Make Law <span>Easy</span>

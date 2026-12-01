@@ -648,10 +648,27 @@ try {
   });
 
   const idxHtml = fs.readFileSync('index.html', 'utf8');
-  assert(idxHtml.includes('/js/data_core.js?v=97.0'), 'index.html loads lightweight /js/data_core.js?v=97.0');
+  assert(/\/js\/data_core\.js\?v=\d+/.test(idxHtml), 'index.html loads versioned lightweight /js/data_core.js');
   assert(!idxHtml.includes('<script src="/js/data.js'), 'index.html does not eagerly load 25MB data.js');
 } catch (err) {
   assert(false, `Performance chunk parity check failed: ${err.message}`);
+}
+
+
+// 7. OFFICIAL BRAND LOGO & PWA ICON INTEGRITY
+try {
+  ['images/logo.png', 'images/icon-192.png', 'images/icon-512.png', 'images/logo-og.png', 'images/favicon-32.png', 'images/favicon-64.png', 'images/apple-touch-icon.png', 'favicon.svg'].forEach(f => {
+    assert(fs.existsSync(f), `Brand logo asset exists: ${f}`);
+  });
+  ['index.html', 'about.html', 'terms.html', 'privacy.html', 'feedback.html', 'tools/bare-acts.html', 'tools/bns-converter.html', 'tools/flashcards.html', 'tools/limitation-calculator.html'].forEach(page => {
+    const c = fs.readFileSync(page, 'utf8');
+    assert(c.includes('/images/logo.png'), `Brand header logo image embedded in ${page}`);
+    assert(c.includes('/images/favicon-32.png'), `Logo favicon embedded in ${page}`);
+  });
+  const manifest = JSON.parse(fs.readFileSync('manifest.json', 'utf8'));
+  assert(manifest.icons.some(i => i.src === 'images/icon-192.png') && manifest.icons.some(i => i.src === 'images/icon-512.png'), 'manifest.json includes PNG icons for new logo');
+} catch (err) {
+  assert(false, `Brand logo integrity check error: ${err.message}`);
 }
 
 console.log('\n----------------------------------------------------');

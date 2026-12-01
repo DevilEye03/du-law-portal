@@ -14,12 +14,14 @@
   <title>Criminal Law Triad Converter (BNS ↔ IPC • BNSS ↔ CrPC • BSA ↔ IEA) — Make Law Easy</title>
   <meta name="description" content="Instant cross-reference converter and comparative analysis between BNS 2023 ↔ IPC 1860, BNSS 2023 ↔ CrPC 1973, and BSA 2023 ↔ IEA 1872 with key statutory differences, landmark precedents, and DU exam tips.">
   <link rel="canonical" href="https://makelaweasy.in/tools/bns-converter">
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-  <link rel="stylesheet" href="/css/styles.css?v=94.0">
+  <link rel="stylesheet" href="/css/styles.css?v=98.0">
 
   <style>
     .standalone-page-body {
@@ -55,16 +57,26 @@
       color: var(--text-primary, #fff);
     }
     .tool-brand-logo {
-      width: 38px;
+      width: 52px;
       height: 38px;
       border-radius: 10px;
-      background: linear-gradient(135deg, #e11d48, #c9a84c);
+      background: #ffffff;
+      border: 1.5px solid rgba(201, 168, 76, 0.55);
+      padding: 3px 5px;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #fff;
+      overflow: hidden;
+      color: #4a154b;
       font-size: 1.15rem;
-      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.35);
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.22);
+      flex-shrink: 0;
+    }
+    .tool-brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
     .tool-brand-text h1 {
       font-family: var(--font-display, 'Cinzel', serif);
@@ -379,7 +391,7 @@
     }
     @media (max-width: 768px) {
       .tool-header-nav { padding: 8px 14px; }
-      .tool-brand-logo { width: 34px; height: 34px; font-size: 1rem; }
+      .tool-brand-logo { width: 46px; height: 34px; padding: 2px 4px; font-size: 1rem; }
       .tool-brand-text h1 { font-size: 1rem; }
       .tool-brand-text span { font-size: 0.65rem; }
       .btn-tool-back { padding: 6px 12px; font-size: 0.78rem; }
@@ -421,7 +433,7 @@
   <header class="tool-header-nav">
     <div class="tool-header-inner">
       <a href="/" class="tool-brand" title="Make Law Easy Homepage">
-        <div class="tool-brand-logo"><i class="fa-solid fa-gavel"></i></div>
+        <div class="tool-brand-logo"><img src="/images/logo.png" alt="Make Law Easy Logo"></div>
         <div class="tool-brand-text">
           <h1>Make Law Easy</h1>
           <span>DU Law Portal</span>
