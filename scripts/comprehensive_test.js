@@ -657,16 +657,18 @@ try {
 
 // 7. OFFICIAL BRAND LOGO & PWA ICON INTEGRITY
 try {
-  ['images/logo.png', 'images/icon-192.png', 'images/icon-512.png', 'images/logo-og.png', 'images/favicon-32.png', 'images/favicon-64.png', 'images/apple-touch-icon.png', 'favicon.svg'].forEach(f => {
+  ['images/logo.png', 'images/icon-192.png', 'images/icon-512.png', 'images/logo-og.png', 'images/favicon-32.png', 'images/favicon-48.png', 'images/favicon-64.png', 'images/favicon-96.png', 'images/favicon-144.png', 'images/apple-touch-icon.png', 'favicon.svg', 'favicon.ico'].forEach(f => {
     assert(fs.existsSync(f), `Brand logo asset exists: ${f}`);
   });
   ['index.html', 'about.html', 'terms.html', 'privacy.html', 'feedback.html', 'tools/bare-acts.html', 'tools/bns-converter.html', 'tools/flashcards.html', 'tools/limitation-calculator.html'].forEach(page => {
     const c = fs.readFileSync(page, 'utf8');
     assert(c.includes('/images/logo.png'), `Brand header logo image embedded in ${page}`);
-    assert(c.includes('/images/favicon-32.png'), `Logo favicon embedded in ${page}`);
+    assert(c.includes('/images/favicon-32.png') && c.includes('/images/favicon-48.png') && c.includes('/favicon.ico'), `Google Search 48px-multiple & ICO favicons embedded in ${page}`);
   });
   const manifest = JSON.parse(fs.readFileSync('manifest.json', 'utf8'));
-  assert(manifest.icons.some(i => i.src === 'images/icon-192.png') && manifest.icons.some(i => i.src === 'images/icon-512.png'), 'manifest.json includes PNG icons for new logo');
+  const idxSeoHtml = fs.readFileSync('index.html', 'utf8');
+  assert(idxSeoHtml.includes('application/ld+json') && idxSeoHtml.includes('https://makelaweasy.in/images/icon-512.png'), 'Organization structured data logo embedded in index.html');
+  assert(manifest.icons.some(i => i.src === 'images/favicon-48.png') && manifest.icons.some(i => i.src === 'images/icon-192.png') && manifest.icons.some(i => i.src === 'images/icon-512.png'), 'manifest.json includes PNG icons for new logo');
 } catch (err) {
   assert(false, `Brand logo integrity check error: ${err.message}`);
 }

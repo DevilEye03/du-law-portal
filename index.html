@@ -27,17 +27,51 @@
   <meta name="twitter:description" content="Comprehensive syllabus notes, landmark case briefs, previous year questions, and rapid revision capsules.">
   <meta name="twitter:image" content="https://makelaweasy.in/images/logo-og.png">
 
-  <!-- Favicon & PWA App Manifest -->
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+  <!-- Favicon & PWA App Manifest (Google Search 48px-multiple + Multi-Res ICO) -->
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="48x48" href="/images/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/images/favicon-96.png">
+  <link rel="icon" type="image/png" sizes="144x144" href="/images/favicon-144.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
-  <link rel="shortcut icon" href="/images/favicon-64.png">
   <link rel="manifest" href="/manifest.json">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
+  <!-- Structured Data (Organization Logo & Site Identity for Google Search) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://makelaweasy.in/#organization",
+        "name": "Make Law Easy",
+        "url": "https://makelaweasy.in/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://makelaweasy.in/images/icon-512.png",
+          "width": 512,
+          "height": 512
+        },
+        "image": "https://makelaweasy.in/images/logo-og.png"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://makelaweasy.in/#website",
+        "url": "https://makelaweasy.in/",
+        "name": "Make Law Easy",
+        "publisher": {
+          "@id": "https://makelaweasy.in/#organization"
+        }
+      }
+    ]
+  }
+  </script>
+
   <!-- Primary Application Stylesheet (Prioritized Above-the-Fold) -->
-  <link rel="stylesheet" href="/css/styles.css?v=98.0" fetchpriority="high">
+  <link rel="stylesheet" href="/css/styles.css?v=99.0" fetchpriority="high">
 
   <!-- Google Fonts & FontAwesome (Non-Render-Blocking Async) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3260,8 +3294,8 @@
   </footer>
 
   <!-- Lightweight Boot Scripts (Heavy Feature Modules Lazy-Loaded on Demand by /js/app.js) -->
-  <script src="/js/data_core.js?v=98.0" defer></script>
-  <script src="/js/app.js?v=98.0" defer></script>
+  <script src="/js/data_core.js?v=99.0" defer></script>
+  <script src="/js/app.js?v=99.0" defer></script>
 
   <script>
     window.addEventListener("load", () => {
