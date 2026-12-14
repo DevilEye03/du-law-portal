@@ -1507,7 +1507,15 @@ button{font-family:inherit;cursor:pointer}
   color:var(--sub-primary);font-weight:700;font-size:.8rem;padding:6px 14px;
   border-radius:var(--radius-pill);cursor:pointer;transition:var(--transition-fast);
   display:inline-flex;align-items:center;gap:6px}
+.btn-rev-reader.topic-liquid-metal-btn{position:relative;border:none;background:transparent;padding:3px;box-shadow:0 4px 12px rgba(37,99,235,.2)}
+.btn-rev-reader.topic-liquid-metal-btn .metal-inner-body{display:flex;align-items:center;gap:8px;padding:4px 14px 4px 6px;border-radius:9999px;background:var(--metal-btn-bg,#ffffff)}
+.btn-rev-reader.topic-liquid-metal-btn .metal-icon-circle{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#eff6ff;color:#2563eb;flex-shrink:0}
+.btn-rev-reader.topic-liquid-metal-btn .metal-btn-lbl{color:#0f172a;white-space:nowrap}
+[data-theme="dark"] .btn-rev-reader.topic-liquid-metal-btn .metal-inner-body{background:#0e1117}
+[data-theme="dark"] .btn-rev-reader.topic-liquid-metal-btn .metal-icon-circle{background:rgba(59,130,246,.22);color:#60a5fa}
+[data-theme="dark"] .btn-rev-reader.topic-liquid-metal-btn .metal-btn-lbl{color:#f8fafc !important}
 .btn-rev-reader:hover{background:var(--sub-primary);color:#fff;border-color:transparent}
+.btn-rev-reader.topic-liquid-metal-btn:hover{background:transparent;transform:translateY(-1px)}
 .rev-card-title-area{margin:16px 0 12px}
 .rev-card-title-area h3{font-family:var(--font-display);font-size:clamp(1.25rem,2.5vw,1.6rem);
   font-weight:700;color:var(--text-primary);line-height:1.25;margin-bottom:4px}
@@ -1683,6 +1691,47 @@ button{font-family:inherit;cursor:pointer}
   white-space: pre-wrap;
   word-break: break-word;
   max-width: 100%;
+}
+.rev-note-html h2.sect {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.rev-note-html .snum {
+  display: inline-block;
+  font-size: 0.85em;
+  font-weight: 800;
+  color: var(--du-gold-muted, #a4802a);
+  margin-right: 4px;
+}
+.rev-note-html .stxt small {
+  display: inline-block;
+  font-size: 0.72em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.78;
+  margin-right: 8px;
+}
+.rev-note-html .tick {
+  color: var(--du-gold-muted, #a4802a);
+  margin-right: 7px;
+}
+.rev-note-html .statbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 12px 0;
+}
+.rev-note-html .stat {
+  flex: 1 1 180px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-line);
+  border-radius: 8px;
+}
+.rev-note-html .stat b {
+  display: block;
+  font-size: 1.05rem;
 }
 
 

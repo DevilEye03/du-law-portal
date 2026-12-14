@@ -1652,11 +1652,11 @@
 
     // Principles of Taxation Law (LB-505)
     'taxation-1': 'Nullum Tributum Sine Lege • Article 265: No tax shall be levied or collected except by authority of law',
-    'taxation-2': 'Ex Nihilo Nihil Fit • Agricultural income immunity under Section 10(1) & basic agricultural operations',
+    'taxation-2': 'Ex Nihilo Nihil Fit • Agricultural income immunity under Section 11 (Schedule II, Sl. 1) of the 2025 Act & basic agricultural operations',
     'taxation-3': 'Lex Loci & Real Territorial Nexus • Worldwide taxation of residents vs deemed accrual in India',
     'taxation-4': 'Singula Singulis Reddenda • Five statutory heads of income are mutually exclusive and collectively exhaustive',
     'taxation-5': 'Substantia Praevalet Formae • Anti-splitting rules: Income of spouse and family clubbed to prevent tax avoidance',
-    'taxation-6': 'Audi Alteram Partem • Best judgment assessment and reassessment require tangible material, reason to believe and fair hearing'
+    'taxation-6': 'Audi Alteram Partem • Best judgment assessment (s. 271) and reassessment (ss. 279–284) require tangible material, statutory show-cause and fair hearing'
   };
 
   function getTopicMaxim(subId, unitNumber, unitTitle, subTheme) {

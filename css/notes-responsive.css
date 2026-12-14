@@ -433,7 +433,42 @@ pre, code, pre code, .stat, .mnem {
 [data-theme="dark"] h3, [data-theme="dark"] h4, [data-theme="dark"] th {
   color: #f1f5f9 !important;
 }
+[data-theme="dark"] tbody tr:nth-child(even),
 [data-theme="dark"] tr:nth-child(even) td {
   background: #192231 !important;
+}
+[data-theme="dark"] tbody tr:hover,
+[data-theme="dark"] tbody tr:hover td {
+  background: #26334a !important;
+  color: #f1f5f9 !important;
+}
+[data-theme="dark"] td.k {
+  color: #f1f5f9 !important;
+}
+[data-theme="dark"] td.yes {
+  background: #132e2b !important;
+  color: #6ee7b7 !important;
+}
+[data-theme="dark"] td.no {
+  background: #381a1a !important;
+  color: #fca5a5 !important;
+}
+[data-theme="dark"] td.maybe {
+  background: #2e2612 !important;
+  color: #fde68a !important;
+}
+#menuBtn, .menu-btn {
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+#menuBtn:hover, .menu-btn:hover {
+  background: #101f3f !important;
+  color: #f8fafc !important;
+  border-color: #101f3f !important;
+}
+[data-theme="dark"] #menuBtn, [data-theme="dark"] .menu-btn {
+  background: #1e293b !important;
+  color: #f1f5f9 !important;
+  border-color: #334155 !important;
 }
 /* END MAKE LAW EASY — UNIVERSAL OMNI-RESPONSIVE ENGINE (v2.0) */
