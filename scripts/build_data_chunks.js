@@ -11,7 +11,7 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 const SOURCE_FILE = path.join(ROOT_DIR, 'js', 'data.js');
 const CORE_FILE = path.join(ROOT_DIR, 'js', 'data_core.js');
 const CHUNKS_DIR = path.join(ROOT_DIR, 'js', 'data_chunks');
-const CHUNK_VERSION = '97.0';
+const CHUNK_VERSION = '102.0';
 
 function buildDataChunks() {
   const raw = fs.readFileSync(SOURCE_FILE, 'utf8');

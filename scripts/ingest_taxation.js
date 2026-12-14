@@ -30,14 +30,14 @@ const TAX_UNITS_CONFIG = [
     number: 1,
     file: 'SEM 5/Taxation/Topic1_Introduction_Taxation_Law_DU.html',
     title: 'Unit 1: Introduction, Basic Concepts & Income Definition',
-    subtitle: 'Basic Concepts, Art. 265, S. 2(24) Income, Diversion vs Application, Capital vs Revenue Receipts | DU LL.B. LB-505',
-    statutes: ['Art. 265 Constitution', 'S. 2(24) Income-tax Act', 'S. 4 Charge of Tax', 'S. 2(7) Assessee', 'S. 2(9) Assessment Year', 'S. 3 Previous Year', 'S. 10(3) Winnings'],
+    subtitle: 'Basic Concepts, Art. 265, S. 2(24)/2(49) Income, Tax Year (s. 3), Diversion vs Application, Finance Act 2025 | DU LL.B. LB-505',
+    statutes: ['Art. 265 Constitution', 'S. 2(24) / 2025: S. 2(49) Income', 'S. 3 Tax Year (2025 Act)', 'S. 4 Charge of Tax', 'S. 2(7) / 2025: S. 2(11) Assessee', 'S. 115BAC / 2025: S. 202 Slabs & S. 156 Rebate (FA 2025)', 'S. 115BB / 2025: S. 194(1) Winnings'],
     topics: [
       'Constitutional Architecture of Tax under Article 265 & Entry 82 List I',
-      'Concept of Tax vs Fee vs Cess vs Surcharge',
-      'Section 2(24) Inclusive Definition of Income (Karthikeyan)',
+      'Concept of Tax vs Fee vs Cess vs Surcharge + Finance Act 2025 New Regime Slabs & ₹12L Rebate',
+      'Section 2(24) / 2025 S. 2(49) Inclusive Definition of Income (Karthikeyan)',
       'Diversion of Income by Overriding Title vs Application of Income (Sitaldas, Kinariwala)',
-      'Capital Receipts vs Revenue Receipts & Salami (Sindhurani, Empire Jute)'
+      'Capital Receipts vs Revenue Receipts, Salami, Unified Tax Year (S. 3) & Scheme (1961 ↔ 2025 Map)'
     ],
     revAnchor: 's10'
   },
@@ -45,15 +45,14 @@ const TAX_UNITS_CONFIG = [
     number: 2,
     file: 'SEM 5/Taxation/Topic2_Agricultural_Income_DU.html',
     title: 'Unit 2: Agricultural Income & Partial Integration',
-    subtitle: 'Agricultural Income Definition [s. 2(1A)], Exemption [s. 10(1)], Agro-Industries & Partial Integration | DU LL.B. LB-505',
-    statutes: ['Art. 366(1) Constitution', 'S. 2(1A) Income-tax Act', 'S. 10(1) Exemption', 'Rule 7, 7A, 7B, 8 (Rules 1962)', 'Finance Act Partial Integration Scheme'],
+    subtitle: 'Agricultural Income [s. 2(1A)/2(5)], Exemption [s. 10(1)/s. 11 Sch. II], Rules 270–271 (2026) & Partial Integration | DU LL.B. LB-505',
+    statutes: ['Art. 366(1) Constitution', 'S. 2(1A) / 2025: S. 2(5) Agricultural Income', 'S. 10(1) / 2025: S. 11 Sch. II Sl. 1', 'Rules 7–8 (1962) / Rules 270–271 (IT Rules 2026)', 'S. 54B / S. 83 & S. 10(37) / Sch. III Sl. 18', 'FA 2025 ₹4L Limit & Partial Integration'],
     topics: [
-      'Definition of Agricultural Income under Section 2(1A) & Exemption under Section 10(1)',
+      'Definition of Agricultural Income under S. 2(1A) / 2025 S. 2(5) & S. 10(1) / S. 11 Sch. II Sl. 1',
       'The Test of Agriculture: Basic & Subsequent Operations (Benoy Kumar Sahas Roy)',
       'Dividend from Tea/Agricultural Company: Agrarian vs Dividend Character (Bacha F. Guzdar)',
-      'Managing Agency Commission from Agricultural Companies (Premier Construction)',
-      'Standing Crops, Fruits on Trees & Produce Purchased for Resale (Maddi Venkatasubbayya, Sakarlal Naranlal)',
-      'Partial Integration of Agricultural and Non-Agricultural Income'
+      'Managing Agency Commission & Standing Crops (Premier Construction, Maddi Venkatasubbayya, Sakarlal Naranlal)',
+      'Rules 270–271 (2026) Split, Urban vs Rural Land (S. 2(22)/68(2)/83) & FA 2025 Partial Integration'
     ],
     revAnchor: 's10'
   },
@@ -61,15 +60,14 @@ const TAX_UNITS_CONFIG = [
     number: 3,
     file: 'SEM 5/Taxation/Topic3_Residence_and_Scope_of_Total_Income_DU.html',
     title: 'Unit 3: Residence and Scope of Total Income',
-    subtitle: 'Residential Status [s. 6], Scope of Total Income [s. 5], Income Deemed to Accrue or Arise [s. 9] | DU LL.B. LB-505',
-    statutes: ['S. 4 Charge of Income Tax', 'S. 5 Scope of Total Income', 'S. 6 Residence in India', 'S. 9 Income Deemed to Accrue or Arise', 'S. 9(1)(i) Business Connection', 'POEM (Place of Effective Management)'],
+    subtitle: 'Tax Year [s. 3], Residential Status [s. 6(1)–(13)], Scope [s. 5], Deemed Accrual [s. 9] | DU LL.B. LB-505',
+    statutes: ['S. 3 Tax Year (2025 Act)', 'S. 4 Charge & S. 5 Scope (1961 & 2025)', 'S. 6(1)–(8) Individual & Deemed Resident', 'S. 6(9)–(10) HUF/Firm & Company POEM', 'S. 6(13) RNOR & S. 9 Deemed Accrual', 'S. 90 / S. 159 DTAA & S. 195 / S. 393 TDS'],
     topics: [
-      'Residential Status of Individual: Basic Conditions & Secondary Conditions (S. 6(1), S. 6(6))',
-      'Residential Status of Hindu Undivided Family (HUF) & Control and Management (Subbayya Chettiar)',
-      'Residential Status of Companies & Control and Management / POEM (Narottam & Parekh)',
-      'Scope of Total Income under Section 5: ROR, RNOR, and Non-Resident Matrix',
-      'Income Deemed to Accrue or Arise in India under Section 9(1)(i) & Business Connection',
-      'Offshore Share Transfers & Nexus: The Landmark Ruling in Vodafone International Holdings'
+      'Residential Status of Individual: Day-Count & Deemed Resident Rules (S. 6(1),(1A) / 2025: S. 6(1)–(8))',
+      'Residential Status of HUF, Firm & AOP: Control and Management (S. 6(2)/(4) / 2025: S. 6(9); Subbayya Chettiar)',
+      'Residential Status of Companies & POEM (S. 6(3) / 2025: S. 6(10); Narottam & Parekh)',
+      'Scope of Total Income under S. 5 & RNOR Matrix (S. 6(6) / 2025: S. 6(13))',
+      'Income Deemed to Accrue in India (S. 9), DTAA (S. 159) & Offshore Transfers (Vodafone)'
     ],
     revAnchor: 's11'
   },
@@ -77,14 +75,14 @@ const TAX_UNITS_CONFIG = [
     number: 4,
     file: 'SEM 5/Taxation/Topic4_Heads_of_Income_DU.html',
     title: 'Unit 4: Heads of Income (Salaries, House Property, PGBP, Capital Gains & Other Sources)',
-    subtitle: 'Computation under the Five Heads of Income [Sections 14 to 59] | DU LL.B. LB-505',
-    statutes: ['S. 14 Heads of Income', 'Ss. 15–17 Salaries', 'Ss. 22–27 House Property', 'Ss. 28–44DB PGBP', 'Ss. 45–55A Capital Gains', 'Ss. 56–59 Other Sources', 'S. 37(1) General Deduction', 'S. 54 Capital Gains Exemptions'],
+    subtitle: 'Computation under Five Heads [1961 ss. 14–59 · 2025 ss. 13–95] & Finance Act, 2025 | DU LL.B. LB-505',
+    statutes: ['S. 14 / 2025: S. 13 Heads of Income', 'Ss. 15–19 Salaries (₹75k Std Ded; S. 17 Rules)', 'Ss. 20–25 House Property (Unconditional 2-House Nil ALV, FA 2025)', 'Ss. 26–66 PGBP (S. 34 = S. 37(1); S. 58 Presumptive)', 'Ss. 67–91 Capital Gains (12.5% / 20% Rates: Ss. 196–198)', 'Ss. 92–95 Other Sources (₹25k Family Pension Default Regime)'],
     topics: [
-      'Head A: Salaries — Master-Servant Relationship, Chargeability under S. 15, Perquisites (Ram Pershad, L.W. Russel)',
-      'Head B: Income from House Property — Annual Value, Beneficial Ownership, Trust Properties (Biman Behari, East India Housing, Jodhamal Kuthiala)',
-      'Head C: Profits and Gains of Business or Profession — S. 28, S. 37(1) Deductions, Capital vs Revenue Expenditure (Mysore Kirloskar, Travancore Sugars, Empire Jute, L.B. Sugar, Bikaner Gypsums)',
-      'Head D: Capital Gains — Transfer under S. 2(47), Capital Asset, Computation under S. 48, Liquidation of Company & Cost of Acquisition (General Insurance Corp, Bagavathy Ammal)',
-      'Head E: Income from Other Sources — S. 56(1) Residuary Scope & S. 57(iii) Deductions (Rajendra Prasad Moody)'
+      'Head A: Salaries — S. 15–19, ₹75k Default Std Deduction, S. 17 FA 2025 Perquisite Rules (Ram Pershad, L.W. Russel)',
+      'Head C: House Property — Ss. 20–25, FA 2025 Unconditional Two-House SOP Rule & Default-Regime Interest Bar',
+      'Head D: PGBP — Ss. 26–66, S. 34 / S. 37(1) Capital vs Revenue (Empire Jute, Mysore Sugar, L.B. Sugar, Bikaner Gypsums)',
+      'Head E: Capital Gains — Ss. 67–91, Ss. 196–198 Rates, S. 68(2) Liquidation (Bagavathy Ammal)',
+      'Head F: Other Sources — Ss. 92–95, S. 194(1) Winnings, ₹25k New-Regime Family Pension & S. 93 / 57(iii) (Moody)'
     ],
     revAnchor: 's10'
   },
@@ -92,15 +90,14 @@ const TAX_UNITS_CONFIG = [
     number: 5,
     file: 'SEM 5/Taxation/Topic5_Clubbing_of_Income_DU.html',
     title: 'Unit 5: Income of Other Persons Included in Assessee\'s Total Income (Clubbing)',
-    subtitle: 'Revocable Transfers, Spouse Remuneration, Transferred Assets to Spouse/Daughter-in-law & Minor Child [ss. 60–64] | DU LL.B. LB-505',
-    statutes: ['S. 60 Transfer of Income without Transfer of Assets', 'Ss. 61–63 Revocable Transfer of Assets', 'S. 64(1)(ii) Spouse Remuneration', 'S. 64(1)(iv) Asset Transfer to Spouse', 'S. 64(1)(vi) Transfer to Son\'s Wife', 'S. 64(1A) Clubbing of Minor\'s Income'],
+    subtitle: 'Clubbing Provisions [1961 ss. 60–65 · 2025 Act Ch. V ss. 96–100], Minor Income & HUF Blending | DU LL.B. LB-505',
+    statutes: ['S. 60 / 2025: S. 96 Income without Asset', 'Ss. 61–63 / 2025: Ss. 97–98 Revocable Transfers', 'S. 64(1)(ii) / S. 99(1)(a)(i) Spouse Remuneration', 'S. 64(1)(iv),(vi) / S. 99 Spouse & Son\'s Wife Assets', 'S. 64(1A) / S. 99 & Sch. III Sl. 17 Minor (Old Regime ₹1,500)', 'S. 64(2) / S. 99(3) HUF · S. 2(94) Maternal+Paternal Relatives'],
     topics: [
-      'General Principle against Income Splitting & Legislative Architecture of Sections 60 to 65',
-      'Transfer of Income without Asset (S. 60) and Revocable Transfers (Ss. 61–63)',
-      'Clubbing of Remuneration of Spouse from Concern with Substantial Interest (S. 64(1)(ii)) & Technical Qualification Proviso (Batta Kalyani, J.M. Mokashi)',
-      'Direct or Indirect Asset Transfers to Spouse: Agreement to Live Apart vs Inadequate Consideration (Philip John Plasket Thomas)',
-      'Cross-Transfers, Transfers through Intermediary & Indirect Accretion of Income (Mohini Thapar)',
-      'Clubbing of Minor Child\'s Income under S. 64(1A) & Statutory Exceptions'
+      'Architecture of Clubbing under 1961 Chapter V (Ss. 60–65) & 2025 Act Chapter V (Ss. 96–100)',
+      'Transfer of Income without Asset (S. 96) and Revocable Transfers (Ss. 97–98)',
+      'Spouse Remuneration & Technical Qualification Proviso (S. 64(1)(ii) / S. 99(1)(a)(i); Batta Kalyani, J.M. Mokashi)',
+      'Asset Transfers, Double Subsistence, S. 25(a) House Deemed Owner & Proximate Nexus (Thomas, Mohini Thapar)',
+      'Minor Child Clubbing (Sch. III Sl. 17 Excluded in Default Regime S. 202) & HUF Partition Rule (S. 99(3))'
     ],
     revAnchor: 's13'
   },
@@ -108,16 +105,14 @@ const TAX_UNITS_CONFIG = [
     number: 6,
     file: 'SEM 5/Taxation/Topic6_Best_Judgment_and_Escaping_Assessment_DU.html',
     title: 'Unit 6: Assessment: Best Judgment Assessment & Income Escaping Assessment',
-    subtitle: 'Return of Income [s. 139], Best Judgment Assessment [s. 144], Income Escaping Assessment [ss. 147–153] | DU LL.B. LB-505',
-    statutes: ['S. 139 Return of Income', 'S. 142 Inquiry before Assessment', 'S. 143 Summary & Scrutiny Assessment', 'S. 144 Best Judgment Assessment', 'S. 147 Income Escaping Assessment', 'S. 148 Issue of Notice', 'S. 148A Inquiry & Show Cause', 'S. 151 Sanction for Reopening'],
+    subtitle: 'Return [s. 139/263 · 48m Updated Return], Best Judgment [s. 144/271] & Reassessment [ss. 147–153/279–286] | DU LL.B. LB-505',
+    statutes: ['S. 139 / S. 263 Return + 48m Updated Return (FA 2025)', 'Ss. 142–143 / Ss. 268, 270 Inquiry & Assessment', 'S. 144 / 2025: S. 271 Best Judgment (+ S. 273 Faceless)', 'S. 147 / 2025: S. 279 Escaping Assessment', 'S. 148 & S. 148A(1)–(3) / 2025: Ss. 280–281 Show-Cause', 'S. 149 (3y3m/5y3m) / 2025: S. 282 (4y3m/6y3m from Tax Year)'],
     topics: [
-      'Scheme of Assessment under Income-tax Act: Self-Assessment (S. 140A), Summary (S. 143(1)), Scrutiny (S. 143(3))',
-      'Best Judgment Assessment under Section 144: Grounds, Scope & Arbitrariness Ban (State of Kerala v. C. Velukutty)',
-      'Income Escaping Assessment under Section 147: Jurisdictional Conditions Precedent & Reason to Believe',
-      'Duty of Assessee to Disclose Primary Facts vs Inference of Assessing Officer: Change of Opinion Bar (Burlop Dealers, Gemini Leather Stores)',
-      'Requirement of Tangible Material and Direct Live Nexus (Lakhmani Mewal Das)',
-      'Full and True Disclosure of Material Facts & Fresh Reopening Justification (Srikrishna (P) Ltd.)',
-      'Procedural Safeguards under Post-2021 Regime: Section 148A Show Cause and Order before Notice'
+      'Return Filing, Self-Assessment (S. 266) & Finance Act 2025 48-Month Updated Return (S. 139(8A) / S. 263(6))',
+      'Inquiry (S. 268), Summary (S. 270), ICDS (S. 276) & Best Judgment Assessment (S. 144 / S. 271; Velukutty)',
+      'Reassessment Conditions & Live Nexus Bar on Change of Opinion (Burlop, Gemini, Lakhmani, Srikrishna)',
+      'Streamlined Post-Sept 2024 1961 Procedure (S. 148A(1)–(3); 3y3m / 5y3m Limits; 10-yr Cap Repealed)',
+      'Income-tax Act, 2025 Procedure (Ss. 279–286): S. 281 Show-Cause, S. 282 (4y3m/6y3m + 1-Yr Floor) & S. 284 Sanction'
     ],
     revAnchor: 's13'
   }
@@ -429,7 +424,7 @@ const taxationSubject = {
     badgeColor: '#101f3f',
     gradient: 'linear-gradient(135deg, #101f3f 0%, #1b2f5c 55%, #a4802a 100%)',
     tagline: 'Direct Taxes, Constitutional Architecture of Tax, Income Definition, Heads of Income, Clubbing & Assessment',
-    motto: 'Article 265 • Income Tax Act 1961 • Charge, Computation & Assessment',
+    motto: 'Article 265 • Income-tax Act, 1961 & 2025 (No. 30 of 2025) • Finance Act, 2025',
     quote: 'No tax shall be levied or collected except by authority of law. Taxation is the price of civilized society, conditioned upon strict constitutional legality and fair procedure.',
     icon: 'fa-receipt'
   },
