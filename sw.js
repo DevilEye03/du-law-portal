@@ -1,5 +1,5 @@
 // DU Law Notes Portal — Progressive Web App Service Worker
-const CACHE_NAME = "du-law-portal-v107";
+const CACHE_NAME = "du-law-portal-v108";
 const ASSETS_TO_CACHE = [
   "/",
   "/index.html",
@@ -10,7 +10,7 @@ const ASSETS_TO_CACHE = [
   "/css/notes-responsive.css?v=106.0",
   "/lib/fontawesome/css/all.min.css",
   "/js/data_core.js?v=106.0",
-  "/js/app.js?v=107.0",
+  "/js/app.js?v=108.0",
   "/favicon.ico?v=99",
   "/images/logo.png",
   "/images/favicon-32.png",

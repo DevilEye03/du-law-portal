@@ -9,7 +9,7 @@
   // =========================================================================
   // DYNAMIC LAZY-LOADING HELPERS (Zero-Bloat Homepage Boot)
   // =========================================================================
-  const PORTAL_ASSET_VER = '107.0';
+  const PORTAL_ASSET_VER = '108.0';
   const _loadedScripts = new Map();
   let _threePromise = null;
   let _proDeskPromise = null;
