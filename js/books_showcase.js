@@ -1850,11 +1850,6 @@
           if (found) {
             hoveredBook = found;
             canvasEl.style.cursor = 'pointer';
-            if (openSlip) {
-              openSlip.style.left = `${clientX}px`;
-              openSlip.style.top = `${clientY - 35}px`;
-              openSlip.classList.add('visible');
-            }
             return;
           }
         }
