@@ -9,7 +9,7 @@
   // =========================================================================
   // DYNAMIC LAZY-LOADING HELPERS (Zero-Bloat Homepage Boot)
   // =========================================================================
-  const PORTAL_ASSET_VER = '99.0';
+  const PORTAL_ASSET_VER = '106.0';
   const _loadedScripts = new Map();
   let _threePromise = null;
   let _proDeskPromise = null;
@@ -919,7 +919,7 @@
       const isSelected = state.currentSemester === sem.id;
       const roman = romanNumerals[sem.id] || sem.id;
       const count = sem.subjectIds ? sem.subjectIds.length : 0;
-      const statusText = sem.active ? `${count} Subjects` : 'Coming Soon';
+      const statusText = sem.active ? `${count} ${count === 1 ? 'Subject' : 'Subjects'}` : 'Coming Soon';
       const badgeClass = sem.active ? 'badge-active' : 'badge-upcoming';
 
       return `
@@ -983,12 +983,12 @@
         const roman = romanNumerals[sem.id] || sem.id;
 
         const loadedCount = (sem.subjectIds && sem.subjectIds.length) || 0;
-        let subjectCountText = `${loadedCount} Core Subjects Loaded`;
+        let subjectCountText = `${loadedCount} Core ${loadedCount === 1 ? 'Subject' : 'Subjects'} Loaded`;
         if (!isActive) {
           subjectCountText = sem.id === 4 ? '5 Subjects Coming Soon' : '4 Subjects Coming Soon';
         }
 
-        const topBadgeText = isActive ? `${loadedCount} Subjects Loaded` : 'Coming Soon';
+        const topBadgeText = isActive ? `${loadedCount} ${loadedCount === 1 ? 'Subject' : 'Subjects'} Loaded` : 'Coming Soon';
 
         return `
           <div class="sem-card ${isActive ? 'active-sem' : 'coming-soon'}" data-sem-id="${sem.id}">
@@ -1656,7 +1656,20 @@
     'taxation-3': 'Lex Loci & Real Territorial Nexus • Worldwide taxation of residents vs deemed accrual in India',
     'taxation-4': 'Singula Singulis Reddenda • Five statutory heads of income are mutually exclusive and collectively exhaustive',
     'taxation-5': 'Substantia Praevalet Formae • Anti-splitting rules: Income of spouse and family clubbed to prevent tax avoidance',
-    'taxation-6': 'Audi Alteram Partem • Best judgment assessment (s. 271) and reassessment (ss. 279–284) require tangible material, statutory show-cause and fair hearing'
+    'taxation-6': 'Audi Alteram Partem • Best judgment assessment (s. 271) and reassessment (ss. 279–284) require tangible material, statutory show-cause and fair hearing',
+
+    // Constitutional Law - II (LB-401)
+    'constitution_2-1': 'Lex Suprema • Article 12 defines "State"; Article 13 strikes down laws only to the extent of inconsistency',
+    'constitution_2-2': 'Lex Aequalitatis • Reasonable classification and non-arbitrariness animate equality under Articles 14–18',
+    'constitution_2-3': 'Salus Libertatis • Freedom of speech, fair criminal safeguards, privacy and due process anchor Articles 19–22',
+    'constitution_2-4': 'Dignitas Humana • Zero tolerance for forced labour, begar and hazardous child labour under Articles 23–24',
+    'constitution_2-5': 'Libertas Conscientiae • Secularism balances religious freedom against equality, health and morality (Arts. 25–28)',
+    'constitution_2-6': 'Diversitas Conservanda • Minority cultural preservation and institutional autonomy under Articles 29–30',
+    'constitution_2-7': 'Ubi Jus Ibi Remedium • Article 32 is the heart and soul of the Constitution and a basic feature',
+    'constitution_2-8': 'Officium Civium • Part IVA Fundamental Duties (Art. 51A) guide constitutional interpretation and civic ethos',
+    'constitution_2-9': 'Salus Populi Suprema Lex • Directive Principles (Arts. 36–51) and Fundamental Rights run in harmony',
+    'constitution_2-10': 'Audi Alteram Partem • Article 311 shields civil servants against arbitrary dismissal under pleasure tenure',
+    'constitution_2-11': 'Mutatio Non Destructio • Article 368 permits amendment but forbids destruction of the Basic Structure'
   };
 
   function getTopicMaxim(subId, unitNumber, unitTitle, subTheme) {
@@ -4584,7 +4597,8 @@ Submission Time: ${new Date().toLocaleString()}
       drafting: 'Drafting & Conveyance',
       industrial: 'Industrial Law',
       it_laws: 'Information Technology Law',
-        constitution: 'Constitutional Law - I'
+        constitution: 'Constitutional Law - I',
+        constitution_2: 'Constitutional Law - II'
     };
     return map[subId] || 'Delhi University Law';
   }

@@ -71,7 +71,7 @@
   </script>
 
   <!-- Primary Application Stylesheet (Prioritized Above-the-Fold) -->
-  <link rel="stylesheet" href="/css/styles.css?v=105.0" fetchpriority="high">
+  <link rel="stylesheet" href="/css/styles.css?v=106.0" fetchpriority="high">
 
   <!-- Google Fonts & FontAwesome (Non-Render-Blocking Async) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -531,14 +531,14 @@
               </button>
             </div>
           </div>
-          <div class="sem-card coming-soon" data-sem-id="4">
+          <div class="sem-card active-sem" data-sem-id="4">
             <div class="sem-card-strip"></div>
             <div class="sem-card-inner">
               <div class="sem-card-top">
                 <span class="sem-roman">IV</span>
-                <span class="sem-status-badge badge-upcoming">
-                  <i class="fa-solid fa-clock"></i>
-                  <span>Coming Soon</span>
+                <span class="sem-status-badge badge-active">
+                  <i class="fa-solid fa-circle-check"></i>
+                  <span>1 Subject Loaded</span>
                 </span>
               </div>
               <div class="sem-card-body">
@@ -546,15 +546,15 @@
                 <div class="sem-term"><i class="fa-regular fa-calendar-days"></i> <span>IV Term (Spring)</span></div>
                 <div class="sem-subject-count-pill">
                   <i class="fa-solid fa-layer-group"></i>
-                  <span>5 Subjects Coming Soon</span>
+                  <span>1 Core Subject Loaded</span>
                 </div>
               </div>
-              <button class="sem-liquid-metal-btn disabled-sem-btn" disabled type="button">
+              <button class="sem-liquid-metal-btn active-sem-btn" type="button">
                 <div class="metal-inner-body">
                   <div class="metal-icon-circle">
-                    <i class="fa-solid fa-clock"></i>
+                    <i class="fa-solid fa-arrow-right"></i>
                   </div>
-                  <span class="metal-btn-lbl">Uploading in Few Days</span>
+                  <span class="metal-btn-lbl">Enter Semester IV Subjects</span>
                 </div>
               </button>
             </div>
@@ -783,6 +783,7 @@
                 <option value="company">Company Law (LB-303)</option>
                 <option value="special_contracts">Special Contracts (LB-304)</option>
                 <option value="constitution">Constitutional Law - I (LB-301)</option>
+                <option value="constitution_2">Constitutional Law - II (LB-401)</option>
               <option value="cpc">CPC &amp; Limitation (LB-301)</option>
                 <option value="contract">Law of Contract (LB-102)</option>
                 <option value="bns">Law of Crimes / BNS (LB-103)</option>
@@ -917,6 +918,7 @@
                     <option value="company">Company Law (LB-303)</option>
                     <option value="special_contracts">Special Contracts (LB-304)</option>
                     <option value="constitution">Constitutional Law - I (LB-301)</option>
+                    <option value="constitution_2">Constitutional Law - II (LB-401)</option>
                 <option value="cpc">Civil Procedure Code &amp; Limitation (LB-301)</option>
                     <option value="wcc">White Collar Crimes (LB-3037)</option>
                     <option value="drafting">Drafting, Pleadings &amp; Conveyance (LB-502)</option>
@@ -2367,6 +2369,7 @@
           <option value="torts">Law of Torts &amp; Consumer Protection</option>
           <option value="company">Company Law (Semester 3)</option>
           <option value="special_contracts">Special Contracts (Semester 3)</option>
+          <option value="constitution_2">Constitutional Law - II (Semester 4)</option>
           <option value="drafting">Drafting, Pleadings &amp; Conveyance (Semester 5)</option>
           <option value="industrial">Industrial Law (Semester 5)</option>
           <option value="it_laws">Information Technology Law (Semester 5)</option>
@@ -3294,8 +3297,8 @@
   </footer>
 
   <!-- Lightweight Boot Scripts (Heavy Feature Modules Lazy-Loaded on Demand by /js/app.js) -->
-  <script src="/js/data_core.js?v=105.0" defer></script>
-  <script src="/js/app.js?v=105.0" defer></script>
+  <script src="/js/data_core.js?v=106.0" defer></script>
+  <script src="/js/app.js?v=106.0" defer></script>
 
   <script>
     window.addEventListener("load", () => {

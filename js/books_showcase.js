@@ -461,6 +461,36 @@
     ],
     4: [
       {
+        id: "constitution_2",
+        code: "LB-401",
+        title: "Constitutional Law–II",
+        author: "LB-401 • Make Law Easy",
+        year: "2025–26",
+        stars: 5,
+        unitsCount: "11 Comprehensive Units",
+        casesCount: "182 Landmark Cases",
+        desc: "Fundamental Rights (Arts. 12–35), Fundamental Duties (Art. 51A), Directive Principles (Arts. 36–51), Civil Servants (Arts. 308–323) & Basic Structure (Art. 368).",
+        spineBg: "#102f46",
+        spineInk: "#f3d49a",
+        spineFont: "700 34px Georgia",
+        backBg: "#081b2a",
+        backInk: "243,212,154",
+        edge: "#f3f7fa",
+        chapters: [
+          "Unit 1: Definition of 'State' (Art. 12), Judicial Review (Art. 13) & Saving Laws",
+          "Unit 2: Right to Equality (Articles 14–18)",
+          "Unit 3: Right to Freedom, Life & Personal Liberty (Articles 19–22 & 21A)",
+          "Unit 4: Right against Exploitation (Articles 23–24)",
+          "Unit 5: Right to Freedom of Religion (Articles 25–28)",
+          "Unit 6: Cultural and Educational Rights (Articles 29–30)",
+          "Unit 7: Right to Constitutional Remedies (Article 32)",
+          "Unit 8: Fundamental Duties (Article 51A)",
+          "Unit 9: Directive Principles of State Policy (Articles 36–51)",
+          "Unit 10: Civil Servants & Public Service Commissions (Articles 308–323)",
+          "Unit 11: Amendment of the Constitution & Basic Structure (Article 368)"
+        ]
+      },
+      {
         id: "adminlaw",
         code: "LB-404",
         title: "Administrative Law",

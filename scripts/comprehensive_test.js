@@ -307,6 +307,31 @@ try {
 
   assert(sem5 && sem5.subjectIds.includes('taxation'), 'Semester 5 includes subject "taxation"');
 
+  // Constitutional Law - II (LB-401) Integrity (Semester 4)
+  const consti2 = portalData.subjects['constitution_2'];
+  assert(!!consti2, 'Subject "constitution_2" is registered');
+  assert(consti2.code === 'LB-401', 'Constitutional Law - II code is LB-401');
+  assert(consti2.units && consti2.units.length === 11, `Constitutional Law - II has exactly 11 units (Found: ${consti2.units?.length})`);
+  assert(consti2.cases && consti2.cases.length === 182, `Constitutional Law - II landmark cases count === 182 (Found: ${consti2.cases?.length})`);
+  assert(consti2.pyqs && consti2.pyqs.length === 162, `Constitutional Law - II PYQs with model answers === 162 (Found: ${consti2.pyqs?.length})`);
+  assert(consti2.revisions && consti2.revisions.length === 11, `Constitutional Law - II revision capsules === 11 (Found: ${consti2.revisions?.length})`);
+
+  for (let u = 1; u <= 11; u++) {
+    const uCases = consti2.cases.filter(c => c.unitNumber === u);
+    const uPyqs = consti2.pyqs.filter(p => p.unitNumber === u);
+    const uRev = consti2.revisions.filter(r => r.unitNumber === u);
+    assert(uCases.length > 0, `Constitutional Law - II Unit ${u} has landmark cases (Found: ${uCases.length})`);
+    assert(uPyqs.length > 0, `Constitutional Law - II Unit ${u} has PYQs (Found: ${uPyqs.length})`);
+    assert(uRev.length > 0, `Constitutional Law - II Unit ${u} has revision capsule (Found: ${uRev.length})`);
+  }
+  consti2.units.forEach(u => {
+    const p = path.resolve(u.file);
+    assert(fs.existsSync(p), `Constitutional Law - II Dossier file exists: ${u.file}`);
+  });
+  const sem4 = portalData.semesters.find(s => s.id === 4);
+  assert(sem4 && sem4.active === true, 'Semester 4 is active in registry');
+  assert(sem4 && sem4.subjectIds.includes('constitution_2'), 'Semester 4 includes subject "constitution_2"');
+
   // Verify all Semester 5 Dec 2024 / July 2025 / Dec 2025 PYQ anchorIds resolve inside unit HTML files
   ['drafting', 'industrial', 'it_laws', 'taxation'].forEach(subId => {
     const s = portalData.subjects[subId];
@@ -338,7 +363,7 @@ try {
       if (r.htmlContent && r.htmlContent.length > 50) totalRevHtml++;
     });
   });
-  assert(totalRevHtml === 156, `All 156 units across all 19 subjects have rich note quick revision htmlContent (Found: ${totalRevHtml}/156)`);
+  assert(totalRevHtml === 167, `All 167 units across all 20 subjects have rich note quick revision htmlContent (Found: ${totalRevHtml}/167)`);
 
 } catch (err) {
   assert(false, `data.js execution error: ${err.message}`);
@@ -572,6 +597,13 @@ try {
   const sem5TaxationNote = fs.readFileSync('SEM 5/Taxation/Topic1_Introduction_Taxation_Law_DU.html', 'utf8');
   assert(sem5TaxationNote.includes('notes-responsive.css'), 'Semester 5 Taxation notes link notes-responsive.css');
   assert(sem5TaxationNote.includes('taxation-dark-theme'), 'Semester 5 Taxation notes have dark theme support');
+
+  const sem4Consti2Note1 = fs.readFileSync('sem 4/consti/DU_Constitutional_Law_Study.html', 'utf8');
+  assert(sem4Consti2Note1.includes('notes-responsive.css'), 'Semester 4 Constitutional Law II Topic 1 links notes-responsive.css');
+  assert(sem4Consti2Note1.includes('consti2-dark-theme'), 'Semester 4 Constitutional Law II Topic 1 has dark theme support');
+  const sem4Consti2Note8 = fs.readFileSync('sem 4/consti/DU_Fundamental_Duties_Article_51A.html', 'utf8');
+  assert(sem4Consti2Note8.includes('notes-responsive.css'), 'Semester 4 Constitutional Law II Topic 8 links notes-responsive.css');
+  assert(sem4Consti2Note8.includes('consti2-dark-theme'), 'Semester 4 Constitutional Law II Topic 8 has dark theme support');
 
   assert(!htmlContent.includes('Team Aditya Shukla'), 'index.html contains zero occurrences of Team Aditya Shukla');
   assert(!termsContent.includes('Team Aditya Shukla'), 'terms.html contains zero occurrences of Team Aditya Shukla');
